@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Friendship Gift</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#7f5af0,#ff5fa2,#6dd5fa,#8ef6e4);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+overflow:hidden;color:#fff}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.card{
+width:min(92%,800px);
+padding:30px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(16px);
+border-radius:24px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25)}
+h1{font-size:2.6rem}
+#type{margin:15px 0;font-size:1.2rem;min-height:32px}
+button{
+padding:12px 24px;border:none;border-radius:30px;
+background:#fff;color:#7f5af0;font-weight:bold;cursor:pointer}
+.letter{display:none;margin-top:20px;background:rgba(255,255,255,.15);padding:20px;border-radius:16px;line-height:1.7}
+.heart{
+position:fixed;color:#fff;font-size:20px;animation:fall linear forwards}
+@keyframes fall{
+from{transform:translateY(-10vh)}
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+footer{margin-top:20px;font-size:.9rem;opacity:.85}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💜 Dear sandwich...~ 💜</h1>
+<div id="type"></div>
+
+<p>Thank you for making life brighter with your kindness, support and laughter.</p>
+
+<br>
+<button onclick="showLetter()">Open My Letter 💌</button>
+
+<div class="letter" id="letter">
+<h2>You Are Special ✨</h2>
+<p>
+Some friendships become family. Thank you for every smile, every memory,
+and every moment you stood by me.
+
+May your dreams come true and may our friendship always stay strong. ❤️
+</p>
+</div>
+
+<footer>
+
+</footer>
+</div>
+
+<script>
+const text="A friendship like yours is truly one of life's greatest gifts.";
+let i=0;
+function type(){
+ if(i<text.length){
+   document.getElementById("type").innerHTML+=text.charAt(i++);
+   setTimeout(type,55);
+ }
+}
+type();
+
+function showLetter(){
+ document.getElementById("letter").style.display="block";
+}
+
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=Math.random()>.5?"❤":"✨";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(4+Math.random()*5)+"s";
+ h.style.fontSize=(16+Math.random()*18)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+}
+setInterval(heart,250);
+</script>
+</body>
+</html>
+index.html
+HTML
